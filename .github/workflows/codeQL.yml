@@ -7,7 +7,11 @@ on:
 jobs:
   CodeQL-Build:
     runs-on: ubuntu-latest
-
+    
+    strategy:
+      matrix:
+        language: ['cpp', 'java', 'python']
+        
     permissions:
       # required for all workflows
       security-events: write
@@ -20,8 +24,6 @@ jobs:
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v1
-        with:
-          languages: cpp, java, python
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v1
